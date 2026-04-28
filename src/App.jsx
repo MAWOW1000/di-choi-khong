@@ -172,6 +172,12 @@ function App() {
                     transition: 'all 0.3s ease',
                   }}
                   onMouseEnter={handleYesHover}
+                  onTouchStart={(e) => {
+                    if (noCount < NO_RESPONSES.length - 1) {
+                      e.preventDefault()
+                      handleYesHover()
+                    }
+                  }}
                   onClick={() => setShowFinal(true)}
                 >
                   Có! 💕
